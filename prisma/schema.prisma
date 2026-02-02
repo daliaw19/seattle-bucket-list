@@ -1,0 +1,64 @@
+// Prisma schema for Seattle Bucket List
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model BucketListItem {
+  id              String   @id @default(cuid())
+  title           String
+  description     String
+  location        String
+  tags            String   // JSON array as string
+  seasonBest      String   @default("year-round") // spring, summer, fall, winter, year-round
+  status          String   @default("planned") // planned, in-progress, completed
+  targetDate      DateTime?
+  completedAt     DateTime?
+  coverImageUrl   String?
+  suggestionText  String?  // Hand-crafted suggestions
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  media           Media[]
+  notes           Note[]
+}
+
+model Media {
+  id              String   @id @default(cuid())
+  itemId          String
+  type            String   // photo, video
+  url             String
+  filename        String
+  caption         String?
+  size            Int
+  mimeType        String
+  createdAt       DateTime @default(now())
+  
+  item            BucketListItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  
+  @@index([itemId])
+}
+
+model Note {
+  id              String   @id @default(cuid())
+  itemId          String
+  body            String
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  item            BucketListItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  
+  @@index([itemId])
+}
+
+model Settings {
+  id              String   @id @default("settings")
+  passwordHash    String
+  unsplashApiKey  String?
+  updatedAt       DateTime @updatedAt
+}

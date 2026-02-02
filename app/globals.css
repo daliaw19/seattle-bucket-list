@@ -1,0 +1,195 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+  
+  body {
+    @apply min-h-screen;
+  }
+}
+
+@layer components {
+  /* Scrapbook paper texture effect */
+  .paper-texture {
+    background-image: 
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 0, 0, 0.02) 2px,
+        rgba(0, 0, 0, 0.02) 4px
+      );
+  }
+
+  /* Polaroid photo style */
+  .polaroid {
+    @apply bg-white p-3 pb-12 shadow-lg relative;
+    transform: rotate(-2deg);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .polaroid:hover {
+    transform: rotate(0deg) scale(1.05);
+    @apply shadow-2xl;
+  }
+
+  /* Hand-drawn border effect */
+  .sketch-border {
+    position: relative;
+  }
+  
+  .sketch-border::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border: 2px solid currentColor;
+    border-radius: inherit;
+    opacity: 0.3;
+    transform: rotate(-1deg);
+  }
+
+  /* Stamp effect for completed items */
+  .stamp {
+    @apply inline-block px-4 py-2 border-4 border-current rounded-sm font-bold uppercase tracking-wider;
+    transform: rotate(-5deg);
+    opacity: 0.6;
+  }
+
+  /* Road/timeline connector */
+  .road-connector {
+    @apply relative;
+  }
+  
+  .road-connector::before {
+    content: '';
+    @apply absolute left-1/2 top-0 w-1 bg-mountain-300;
+    height: 100%;
+    transform: translateX(-50%);
+    border-left: 3px dashed currentColor;
+  }
+
+  /* Scrapbook tape effect */
+  .tape {
+    position: relative;
+  }
+  
+  .tape::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%) rotate(2deg);
+    width: 80px;
+    height: 20px;
+    background: rgba(255, 248, 220, 0.7);
+    border: 1px solid rgba(139, 117, 0, 0.2);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Custom scrollbar */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-sand-100 rounded;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-mountain-300 rounded;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    @apply bg-mountain-400;
+  }
+
+  /* Button styles */
+  .btn {
+    @apply px-6 py-3 rounded-lg font-medium transition-all duration-200;
+    @apply focus:outline-none focus:ring-2 focus:ring-offset-2;
+  }
+  
+  .btn-primary {
+    @apply bg-forest-600 text-white hover:bg-forest-700;
+    @apply focus:ring-forest-500;
+    @apply shadow-md hover:shadow-lg;
+  }
+  
+  .btn-secondary {
+    @apply bg-sand-200 text-mountain-900 hover:bg-sand-300;
+    @apply focus:ring-sand-400;
+  }
+  
+  .btn-danger {
+    @apply bg-sunset-600 text-white hover:bg-sunset-700;
+    @apply focus:ring-sunset-500;
+  }
+
+  /* Input styles */
+  .input {
+    @apply w-full px-4 py-3 rounded-lg border-2 border-sand-300;
+    @apply bg-white focus:border-forest-500 focus:outline-none;
+    @apply transition-colors duration-200;
+    @apply placeholder:text-mountain-400;
+  }
+  
+  .textarea {
+    @apply input min-h-[120px] resize-y;
+  }
+
+  /* Card styles */
+  .card {
+    @apply bg-white rounded-xl shadow-md p-6;
+    @apply border-2 border-sand-200;
+    @apply transition-shadow duration-200;
+  }
+  
+  .card:hover {
+    @apply shadow-xl;
+  }
+
+  /* Badge styles */
+  .badge {
+    @apply inline-flex items-center gap-1 px-3 py-1 rounded-full text-sm font-medium;
+  }
+
+  /* Lightbox overlay */
+  .lightbox-overlay {
+    @apply fixed inset-0 bg-black/90 z-50 flex items-center justify-center;
+    backdrop-filter: blur(10px);
+  }
+}
+
+@layer utilities {
+  /* Text gradient */
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #2d6e52 0%, #557ba5 100%);
+  }
+
+  /* Subtle animations */
+  .animate-delay-100 {
+    animation-delay: 100ms;
+  }
+  
+  .animate-delay-200 {
+    animation-delay: 200ms;
+  }
+  
+  .animate-delay-300 {
+    animation-delay: 300ms;
+  }
+  
+  .animate-delay-400 {
+    animation-delay: 400ms;
+  }
+  
+  .animate-delay-500 {
+    animation-delay: 500ms;
+  }
+}
